@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cars>
+    <car id="1"><brand>Kia</brand><model>Rio</model><category>ECONOMY</category><pricePerDay>2200</pricePerDay><quantity>6</quantity></car>
+    <car id="2"><brand>Hyundai</brand><model>Solaris</model><category>ECONOMY</category><pricePerDay>2400</pricePerDay><quantity>4</quantity></car>
+    <car id="3"><brand>Toyota</brand><model>Camry</model><category>COMFORT</category><pricePerDay>4500</pricePerDay><quantity>3</quantity></car>
+    <car id="4"><brand>Skoda</brand><model>Octavia</model><category>COMFORT</category><pricePerDay>3900</pricePerDay><quantity>5</quantity></car>
+    <car id="5"><brand>BMW</brand><model>5 Series</model><category>PREMIUM</category><pricePerDay>9500</pricePerDay><quantity>2</quantity></car>
+    <car id="6"><brand>Mercedes-Benz</brand><model>E-Class</model><category>PREMIUM</category><pricePerDay>10500</pricePerDay><quantity>1</quantity></car>
+    <car id="7"><brand>Toyota</brand><model>RAV4</model><category>SUV</category><pricePerDay>5800</pricePerDay><quantity>4</quantity></car>
+    <car id="8"><brand>Volkswagen</brand><model>Tiguan</model><category>SUV</category><pricePerDay>6200</pricePerDay><quantity>3</quantity></car>
+</cars>
