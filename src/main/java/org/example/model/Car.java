@@ -37,6 +37,9 @@ public class Car
             return new Car(this);
         }
     }
+    public static Builder builder() {
+        return new Builder();
+    }
 
     private Car(Builder b)
     {
@@ -48,9 +51,6 @@ public class Car
         this.quantity = b.quantity;
     }
 
-    public static Builder builder() {
-        return new Builder();
-    }
 
     public int getId() { return id; }
     public String getBrand() { return brand; }

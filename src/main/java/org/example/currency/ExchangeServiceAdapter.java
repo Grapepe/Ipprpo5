@@ -1,7 +1,7 @@
 package org.example.currency;
 
-/** Паттерн «Адаптер» (Adapter): приводит ExternalExchangeService к интерфейсу CurrencyConverter. */
-public class ExchangeServiceAdapter implements CurrencyConverter {
+public class ExchangeServiceAdapter implements CurrencyConverter
+{
     private final ExternalExchangeService service;
 
     public ExchangeServiceAdapter(ExternalExchangeService service) {

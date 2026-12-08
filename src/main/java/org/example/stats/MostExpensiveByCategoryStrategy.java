@@ -21,7 +21,7 @@ public class MostExpensiveByCategoryStrategy implements StatisticsStrategy {
             best.merge(c.getCategory(), c, (a, b) -> a.getPricePerDay() >= b.getPricePerDay() ? a : b);
         }
         List<String> lines = new ArrayList<>();
-        best.forEach((cat, c) -> lines.add(String.format("%s: %s — %.0f руб./сут., в наличии: %d",
+        best.forEach((cat, c) -> lines.add(String.format("%s: %s — %.0f руб/сут, в наличии: %d",
                 cat.getTitle(), c.getFullName(), c.getPricePerDay(), c.getQuantity())));
         return lines;
     }
