@@ -22,32 +22,24 @@ import org.example.stats.TotalFleetStrategy;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Запуск: java org.example.Main [dom|sax] [text|html] [путь к xml]
- */
 public class Main {
 
     public static void main(String[] args) {
-        // Singleton
         AppConfig config = AppConfig.getInstance();
         config.applyArgs(args);
 
-        // Factory Method (+ Builder внутри загрузчиков)
         List<Car> cars = CarLoaderCreator.forType(config.getLoaderType()).loadCars(config.getDataFile());
 
-        // Strategy + Observer
-        StatisticsProcessor processor = new StatisticsProcessor()
-                .addListener(new ConsoleLogListener())
+        StatisticsProcessor processor = new StatisticsProcessor().addListener(new ConsoleLogListener())
                 .addStrategy(new CarListStrategy())
                 .addStrategy(new TotalFleetStrategy())
                 .addStrategy(new CountByCategoryStrategy())
                 .addStrategy(new MostExpensiveByCategoryStrategy());
+
         Map<String, List<String>> sections = processor.process(cars);
 
-        // Decorator + Adapter
         sections.put("Пример расчёта аренды", rentalExample(cars.get(0), 8, config));
 
-        // Abstract Factory
         ReportService reports = new ReportService(ReportFactory.of(config.getReportFormat()));
         System.out.println();
         System.out.println(reports.build("Отчёт по автопарку", sections));

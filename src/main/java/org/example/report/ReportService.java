@@ -3,8 +3,8 @@ package org.example.report;
 import java.util.List;
 import java.util.Map;
 
-/** Клиент абстрактной фабрики: не знает, в каком формате строится отчёт. */
-public class ReportService {
+public class ReportService
+{
     private final ReportFactory factory;
 
     public ReportService(ReportFactory factory) {

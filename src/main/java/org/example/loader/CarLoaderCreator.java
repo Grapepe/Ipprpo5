@@ -4,13 +4,9 @@ import org.example.model.Car;
 
 import java.util.List;
 
-/**
- * Паттерн «Фабричный метод» (Factory Method).
- * Creator: общий код загрузки, а какой именно парсер создавать — решают наследники.
- */
+
 public abstract class CarLoaderCreator {
 
-    /** Фабричный метод. */
     protected abstract CarLoader createLoader();
 
     public List<Car> loadCars(String path) {

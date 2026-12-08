@@ -6,7 +6,8 @@ public class BaseRentalCost implements RentalCost {
     private final Car car;
     private final int days;
 
-    public BaseRentalCost(Car car, int days) {
+    public BaseRentalCost(Car car, int days)
+    {
         this.car = car;
         this.days = days;
     }

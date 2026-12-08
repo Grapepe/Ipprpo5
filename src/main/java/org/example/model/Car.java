@@ -1,9 +1,7 @@
 package org.example.model;
 
-/**
- * Автомобиль парка. Создаётся только через Car.builder() — паттерн «Строитель» (Builder).
- */
-public class Car {
+public class Car
+{
     private final int id;
     private final String brand;
     private final String model;
@@ -11,37 +9,6 @@ public class Car {
     private final double pricePerDay;
     private final int quantity;
 
-    private Car(Builder b) {
-        this.id = b.id;
-        this.brand = b.brand;
-        this.model = b.model;
-        this.category = b.category;
-        this.pricePerDay = b.pricePerDay;
-        this.quantity = b.quantity;
-    }
-
-    public static Builder builder() {
-        return new Builder();
-    }
-
-    public int getId() { return id; }
-    public String getBrand() { return brand; }
-    public String getModel() { return model; }
-    public CarCategory getCategory() { return category; }
-    public double getPricePerDay() { return pricePerDay; }
-    public int getQuantity() { return quantity; }
-
-    public String getFullName() {
-        return brand + " " + model;
-    }
-
-    @Override
-    public String toString() {
-        return String.format("#%d %s [%s], %.0f руб./сут., в наличии: %d",
-                id, getFullName(), category.getTitle(), pricePerDay, quantity);
-    }
-
-    /** Пошаговое конструирование автомобиля с проверкой данных. */
     public static class Builder {
         private int id;
         private String brand;
@@ -70,4 +37,37 @@ public class Car {
             return new Car(this);
         }
     }
+
+    private Car(Builder b)
+    {
+        this.id = b.id;
+        this.brand = b.brand;
+        this.model = b.model;
+        this.category = b.category;
+        this.pricePerDay = b.pricePerDay;
+        this.quantity = b.quantity;
+    }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    public int getId() { return id; }
+    public String getBrand() { return brand; }
+    public String getModel() { return model; }
+    public CarCategory getCategory() { return category; }
+    public double getPricePerDay() { return pricePerDay; }
+    public int getQuantity() { return quantity; }
+
+    public String getFullName() {
+        return brand + " " + model;
+    }
+
+    @Override
+    public String toString()
+    {
+        return String.format("#%d %s [%s], %.0f руб./сут., в наличии: %d", id, getFullName(), category.getTitle(), pricePerDay, quantity);
+    }
+
+
 }

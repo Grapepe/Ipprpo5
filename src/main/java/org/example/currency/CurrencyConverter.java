@@ -1,5 +1,6 @@
 package org.example.currency;
 
-public interface CurrencyConverter {
+public interface CurrencyConverter
+{
     double convertFromRub(double amountRub, String currency);
 }
